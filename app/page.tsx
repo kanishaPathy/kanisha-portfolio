@@ -1,360 +1,464 @@
-"use client";
 
-import { motion } from 'framer-motion';
+"use client";
+import { motion } from "framer-motion";
+import { ArrowRight, Gauge, Layers3, Mail, Sparkles } from "lucide-react";
+const highlights = [
+  "Power BI",
+  "Microsoft Fabric",
+  "Power Apps",
+  "SQL",
+  "Python",
+  "MongoDB",
+  "Business Central",
+  "Microsoft Dynamics 365",
+  "AL",
+  "C/AL",
+  "DevOps",
+  "Project Management",
+  "Engineering",
+  "Analytical Skills",
+  "Creativity & Innovation",
+  "Teamwork",
+  "Training",
+  "Strumis",
+  "PowerFab",
+];
+
+const features = [
+  {
+    icon: "🏭",
+    title: "Manufacturing analytics",
+    text: "Fabrication progress, tonnage, process visibility and contract performance in one reporting experience.",
+  },
+  {
+    icon: "🗄️",
+    title: "ERP data foundations",
+    text: "Clean models across ERP, SQL, Strumis, PowerFab and Business Central sources.",
+  },
+  {
+    icon: "📊",
+    title: "Power BI delivery",
+    text: "Executive-ready dashboards with DAX measures, validation logic and operational drill-through.",
+  },
+  {
+    icon: "⚙️",
+    title: "Fabric engineering",
+    text: "Lakehouse-ready structures, transformation logic and reporting models for repeatable analytics.",
+  },
+];
+
+const specs = [
+  ["Current role", "ERP Systems Administrator & Developer"],
+  ["Company", "Kiernan Structural Steel Ltd"],
+  ["Core stack", "Power BI · Fabric · SQL · ERP"],
+  ["Domain", "Manufacturing analytics"],
+];
+
+
+const projects = [
+  {
+    title: "Fabrication Intelligence",
+    label: "Power BI / Fabric",
+    metric: "Production visibility",
+    gradient: "from-orange-500 via-amber-300 to-zinc-950",
+  },
+  {
+    title: "ERP Reporting Layer",
+    label: "Business Central / SQL",
+    metric: "Reliable source logic",
+    gradient: "from-sky-400 via-cyan-200 to-slate-950",
+  },
+  {
+    title: "PowerFab Reconciliation",
+    label: "DAX / Validation",
+    metric: "Numbers that match operations",
+    gradient: "from-violet-300 via-fuchsia-200 to-zinc-950",
+  },
+];
+
+const skillGroups = [
+  {
+    group: "Analytics",
+    items: ["Power BI", "Microsoft Fabric", "SQL", "Python", "MongoDB"],
+  },
+  {
+    group: "ERP",
+    items: ["Business Central", "Dynamics 365", "AL", "C/AL", "Power Apps"],
+  },
+  {
+    group: "Delivery",
+    items: ["DevOps", "Project Management", "Engineering", "Training", "Teamwork"],
+  },
+  {
+    group: "Operations",
+    items: ["Strumis", "PowerFab", "Analytical Skills", "Creativity & Innovation"],
+  },
+];
+
+const experience = [
+  {
+    company: "Kiernan Structural Steel Ltd",
+    period: "Current",
+    role: "ERP Systems Administrator & Developer",
+    text: "Building Power BI dashboards, Microsoft Fabric models and ERP reporting solutions across manufacturing data sources.",
+  },
+  {
+    company: "Aptean India",
+    period: "2021 - 2024",
+    role: "Engineer / Associate Engineer / Intern",
+    text: "Worked on Business Central, AL, C/AL, DevOps and enterprise ERP development.",
+  },
+];
+
+function GlowOrb() {
+  return (
+    <div className="pointer-events-none absolute inset-0 overflow-hidden">
+      <motion.div
+        animate={{ y: [-24, 24, -24], scale: [1, 1.08, 1] }}
+        transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
+        className="absolute left-1/2 top-[22%] h-[520px] w-[520px] -translate-x-1/2 rounded-full bg-orange-500/25 blur-[120px]"
+      />
+      <motion.div
+        animate={{ x: [-24, 24, -24], y: [18, -18, 18] }}
+        transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
+        className="absolute right-[8%] top-[38%] h-[360px] w-[360px] rounded-full bg-cyan-400/15 blur-[110px]"
+      />
+      <motion.div
+        animate={{ x: [18, -18, 18], y: [-18, 18, -18] }}
+        transition={{ duration: 11, repeat: Infinity, ease: "easeInOut" }}
+        className="absolute bottom-[5%] left-[12%] h-[340px] w-[340px] rounded-full bg-violet-500/15 blur-[100px]"
+      />
+    </div>
+  );
+}
+
+function ProductVisual() {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 60, scale: 0.96 }}
+      animate={{ opacity: 1, y: [-8, 8, -8], scale: 1 }}
+      transition={{
+        opacity: { duration: 0.9 },
+        y: { duration: 8, repeat: Infinity, ease: "easeInOut" },
+        scale: { duration: 0.9 },
+      }}
+      className="relative mx-auto mt-16 flex h-[520px] w-full max-w-5xl items-center justify-center"
+    >
+      <div className="absolute h-[430px] w-[430px] rounded-[5rem] bg-gradient-to-b from-zinc-600 via-zinc-950 to-black shadow-[0_60px_160px_rgba(0,0,0,0.65)]" />
+      <div className="absolute h-[390px] w-[390px] rounded-[4.5rem] border border-white/10 bg-black/35 backdrop-blur-xl" />
+      <motion.div
+        animate={{ rotate: [0, 360] }}
+        transition={{ duration: 28, repeat: Infinity, ease: "linear" }}
+        className="absolute h-[260px] w-[260px] rounded-full bg-gradient-to-br from-orange-400 via-orange-700 to-black blur-[1px]"
+      />
+      <div className="absolute h-[170px] w-[170px] rounded-full border border-white/20 bg-black/30 backdrop-blur-md" />
+      <motion.div
+        whileHover={{ scale: 1.08, rotate: 3 }}
+        className="absolute flex h-[130px] w-[130px] items-center justify-center rounded-full bg-white text-black shadow-2xl"
+      >
+        <Gauge className="h-14 w-14" />
+      </motion.div>
+
+
+      <motion.div
+        initial={{ opacity: 0, x: -40 }}
+        animate={{ opacity: 1, x: 0, y: [-6, 6, -6] }}
+        transition={{
+          opacity: { duration: 0.8, delay: 0.25 },
+          x: { duration: 0.8, delay: 0.25 },
+          y: { duration: 7, repeat: Infinity, ease: "easeInOut" },
+        }}
+        className="absolute left-0 top-20 hidden w-64 rounded-[2rem] border border-white/10 bg-white/8 p-5 text-white backdrop-blur-2xl md:block"
+      >
+        <p className="text-xs uppercase tracking-[0.25em] text-white/45">Data model</p>
+        <p className="mt-3 text-2xl font-semibold tracking-[-0.04em]">
+          Clean source logic. Better decisions.
+        </p>
+      </motion.div>
+
+      <motion.div
+        initial={{ opacity: 0, x: 40 }}
+        animate={{ opacity: 1, x: 0, y: [6, -6, 6] }}
+        transition={{
+          opacity: { duration: 0.8, delay: 0.35 },
+          x: { duration: 0.8, delay: 0.35 },
+          y: { duration: 7.5, repeat: Infinity, ease: "easeInOut" },
+        }}
+        className="absolute bottom-24 right-0 hidden w-64 rounded-[2rem] border border-white/10 bg-white/8 p-5 text-white backdrop-blur-2xl md:block"
+      >
+        <p className="text-xs uppercase tracking-[0.25em] text-white/45">Power BI</p>
+        <p className="mt-3 text-2xl font-semibold tracking-[-0.04em]">
+          Dashboards that reconcile with reality.
+        </p>
+      </motion.div>
+    </motion.div>
+  );
+}
+
 
 export default function Portfolio() {
-  const skills = [
-    'Power BI',
-    'Microsoft Fabric',
-    'SQL',
-    'MySQL',
-    'ERP Systems',
-    'Microsoft Dynamics 365 Business Central',
-    'AL',
-    'C/AL',
-    'DevOps',
-    'Data Modeling',
-    'ETL',
-    'Manufacturing Analytics',
-  ];
-
-  const experience = [
-    {
-      role: 'ERP Systems Administrator & Developer',
-      company: 'Kiernan Structural Steel Ltd',
-      period: 'Current',
-      description:
-        'Building ERP reporting solutions, Power BI dashboards, Fabric data models and manufacturing analytics across Strumis, PowerFab and SQL-based sources.',
-    },
-    {
-      role: 'Engineer',
-      company: 'Aptean India',
-      period: 'Aug 2024 - Dec 2024',
-      description: 'Worked on DevOps, C/AL and ERP engineering for enterprise business applications.',
-    },
-    {
-      role: 'Associate Engineer',
-      company: 'Aptean India',
-      period: 'Aug 2022 - Aug 2024',
-      description:
-        'Developed and supported Microsoft Dynamics 365 Business Central solutions using AL, C/AL and DevOps practices.',
-    },
-    {
-      role: 'Intern',
-      company: 'Aptean India',
-      period: 'Dec 2021 - Aug 2022',
-      description:
-        'Started with AL programming, Microsoft Dynamics 365 Business Central and ERP development fundamentals.',
-    },
-  ];
-  const projects = [
-    {
-      title: 'Manufacturing Analytics Platform',
-      subtitle: 'Power BI, Fabric, SQL, Strumis, PowerFab',
-      description:
-        'A production analytics workspace for tracking contracts, fabrication process performance, weekly tonnage, completed weight and remaining work.',
-      metricOne: 'Weekly tonnes',
-      metricTwo: 'Process KPIs',
-      metricThree: 'Contract view',
-    },
-    {
-      title: 'Employee Productivity Analytics',
-      subtitle: 'Power BI, DAX, ERP Data Modeling',
-      description:
-        'A productivity reporting layer focused on employee hours, completed quantity, process throughput and validation against native ERP reports.',
-      metricOne: 'Hours',
-      metricTwo: 'Throughput',
-      metricThree: 'Validation',
-    },
-    {
-      title: 'Business Central Development',
-      subtitle: 'AL, C/AL, DevOps, ERP Extensions',
-      description:
-        'ERP customizations, reporting improvements and development support for Microsoft Dynamics 365 Business Central environments.',
-      metricOne: 'AL',
-      metricTwo: 'C/AL',
-      metricThree: 'DevOps',
-    },
-  ];
+  return (
+    <main className="min-h-screen overflow-x-hidden bg-black text-white selection:bg-white selection:text-black">
+      <nav className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-black/65 backdrop-blur-2xl">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
+          <a href="#top" className="text-sm font-semibold tracking-[-0.02em] text-white/90">
+            Kanisha Balaji
+          </a>
+          <div className="hidden items-center gap-8 text-xs font-medium text-white/60 md:flex">
+            <a href="#work" className="transition hover:text-white">Work</a>
+            <a href="#capabilities" className="transition hover:text-white">Capabilities</a>
+            <a href="#skills" className="transition hover:text-white">Skills</a>
+            <a href="#experience" className="transition hover:text-white">Experience</a>
+            <a href="#contact" className="transition hover:text-white">Contact</a>
+          </div>
+          <a
+            href="https://www.linkedin.com/in/kanisha-pathy-venkatapathy-balaji-93b3ab215/"
+            target="_blank"
+            rel="noreferrer"
+            className="rounded-full bg-white px-4 py-2 text-xs font-semibold text-black transition hover:bg-white/85"
+          >
+            LinkedIn
+          </a>
+        </div>
+      </nav>
 
 
-  const fadeUp = {
-    hidden: { opacity: 0, y: 26 },
-    visible: { opacity: 1, y: 0 },
-  };
+      <section id="top" className="relative flex min-h-screen flex-col items-center justify-center px-6 pt-24 text-center">
+        <GlowOrb />
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+          className="relative z-10 mx-auto max-w-5xl"
+        >
+          <p className="mx-auto mb-5 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/8 px-4 py-2 text-xs font-medium uppercase tracking-[0.18em] text-white/60 backdrop-blur-xl">
+            <Sparkles className="h-3.5 w-3.5" /> ERP Analytics Portfolio
+          </p>
+          <h1 className="text-6xl font-semibold leading-[0.92] tracking-[-0.08em] md:text-8xl lg:text-[8.8rem]">
+            ERP systems.
+            <br />
+            Engineered for clarity.
+          </h1>
+          <p className="mx-auto mt-8 max-w-3xl text-lg leading-8 text-white/62 md:text-xl">
+            I build manufacturing analytics, Power BI reporting layers and Microsoft Fabric-ready data systems that convert complex ERP operations into clean, trusted insight.
+          </p>
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
+            {highlights.map((item) => (
+              <motion.span
+                key={item}
+                whileHover={{ y: -4, scale: 1.04 }}
+                className="rounded-full border border-white/10 bg-white/8 px-4 py-2 text-sm text-white/70 backdrop-blur-xl"
+              >
+                {item}
+              </motion.span>
+            ))}
+          </div>
+        </motion.div>
+        <ProductVisual />
+      </section>
 
 
-  return (
-    <div className="min-h-screen overflow-hidden bg-black text-white selection:bg-cyan-400 selection:text-black">
-      <div className="fixed inset-0 -z-10">
-        <div className="absolute left-1/2 top-0 h-[520px] w-[520px] -translate-x-1/2 rounded-full bg-cyan-500/20 blur-[140px]" />
-        <div className="absolute bottom-0 right-0 h-[460px] w-[460px] rounded-full bg-violet-500/20 blur-[150px]" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_12%,rgba(255,255,255,0.10),transparent_28%),linear-gradient(to_bottom,rgba(255,255,255,0.04),transparent_40%)]" />
-      </div>
+      <motion.section
+        id="capabilities"
+        initial={{ opacity: 0, y: 80 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "-120px" }}
+        transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+        className="relative mx-auto max-w-7xl px-6 py-28"
+      >
+        <div className="mb-12 text-center">
+          <p className="mb-4 text-xs font-semibold uppercase tracking-[0.24em] text-orange-300/80">Capabilities</p>
+          <h2 className="text-5xl font-semibold tracking-[-0.06em] md:text-7xl">
+            Built for operational truth.
+          </h2>
+        </div>
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-4">
+          {features.map((feature, index) => (
+            <motion.div
+              key={feature.title}
+              initial={{ opacity: 0, y: 32 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-80px" }}
+              transition={{ duration: 0.55, delay: index * 0.05 }}
+              whileHover={{ y: -12, scale: 1.025 }}
+              className="group flex min-h-[420px] flex-col rounded-[2rem] border border-white/10 bg-white/[0.045] p-7 backdrop-blur-xl transition-colors duration-500 hover:border-white/25 hover:bg-white/[0.08]"
+            >
+              <div className="mb-16 flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white text-black shadow-lg transition-transform duration-500 group-hover:scale-110">
+                <span className="text-3xl leading-none">{feature.icon}</span>
+              </div>
+              <h3 className="max-w-full break-words text-[24px] font-semibold leading-tight tracking-[-0.055em]">
+                {feature.title}
+              </h3>
+              <p className="mt-8 text-[17px] leading-8 text-white/50">{feature.text}</p>
+            </motion.div>
+          ))}
+        </div>
+      </motion.section>
 
 
-      <nav className="sticky top-0 z-50 border-b border-white/10 bg-black/55 backdrop-blur-2xl">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-          <a href="#home" className="text-sm font-medium tracking-wide text-white">
-            Kanisha Balaji
-          </a>
+      <motion.section
+        id="skills"
+        initial={{ opacity: 0, y: 80 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "-120px" }}
+        transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+        className="mx-auto max-w-7xl px-6 py-28"
+      >
+        <div className="mb-12 text-center">
+          <p className="mb-4 text-xs font-semibold uppercase tracking-[0.24em] text-orange-300/80">Skills</p>
+          <h2 className="text-5xl font-semibold tracking-[-0.06em] md:text-7xl">
+            A full-stack ERP analytics toolkit.
+          </h2>
+        </div>
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {skillGroups.map(({ group, items }, index) => (
+            <motion.div
+              key={group}
+              initial={{ opacity: 0, y: 28 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-80px" }}
+              transition={{ duration: 0.55, delay: index * 0.05 }}
+              whileHover={{ y: -10, scale: 1.02 }}
+              className="rounded-[2rem] border border-white/10 bg-white/[0.06] p-6 backdrop-blur-xl overflow-hidden">
+              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-white/40">{group}</p>
+              <div className="mt-8 grid gap-3">
+                {items.map((item) => (
+                  <div
+                    key={item}
+                    className="flex min-h-[72px] items-center justify-center rounded-2xl border border-white/10 bg-black/30 px-6 py-4"
+                  >
+                    <span className="block w-full whitespace-nowrap text-center text-sm font-medium text-white/75">
+                      {item}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </motion.section>
+
+      <motion.section
+        id="work"
+        initial={{ opacity: 0, y: 80 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "-120px" }}
+        transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+        className="mx-auto max-w-7xl px-6 py-28"
+      >
+        <div className="mb-12 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+          <div>
+            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.24em] text-orange-300/80">Selected work</p>
+            <h2 className="max-w-3xl text-5xl font-semibold leading-[0.95] tracking-[-0.06em] md:text-7xl">
+              Reporting experiences with product-level polish.
+            </h2>
+          </div>
+          <a href="#contact" className="inline-flex items-center gap-2 text-sm font-semibold text-white/70 transition hover:text-white">
+            Let’s connect <ArrowRight className="h-4 w-4" />
+          </a>
+        </div>
+        <div className="grid gap-5 lg:grid-cols-3">
+          {projects.map((project, index) => (
+            <motion.article
+              key={project.title}
+              initial={{ opacity: 0, y: 28 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-80px" }}
+              transition={{ duration: 0.55, delay: index * 0.06 }}
+              whileHover={{ y: -12, scale: 1.02 }}
+              className="overflow-hidden rounded-[2.5rem] border border-white/10 bg-white/[0.06] p-4 backdrop-blur-xl transition-colors duration-500 hover:border-white/25 hover:bg-white/[0.085]"
+            >
+              <motion.div
+                animate={{ backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"] }}
+                transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+                className={`h-80 rounded-[2rem] bg-gradient-to-br ${project.gradient} bg-[length:200%_200%]`}
+              />
+              <div className="p-4">
+                <p className="text-xs font-semibold uppercase tracking-[0.22em] text-white/40">{project.label}</p>
+                <h3 className="mt-3 text-3xl font-semibold tracking-[-0.055em]">{project.title}</h3>
+                <p className="mt-3 text-sm text-white/55">{project.metric}</p>
+              </div>
+            </motion.article>
+          ))}
+        </div>
+      </motion.section>
 
 
-          <div className="hidden items-center gap-8 text-sm text-zinc-400 md:flex">
-            <a className="transition hover:text-white" href="#skills">Skills</a>
-            <a className="transition hover:text-white" href="#experience">Experience</a>
-            <a className="transition hover:text-white" href="#projects">Projects</a>
-            <a className="transition hover:text-white" href="#contact">Contact</a>
-          </div>
+      <motion.section
+        initial={{ opacity: 0, y: 80 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "-120px" }}
+        transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+        className="mx-auto max-w-7xl px-6 py-28"
+      >
+        <div className="grid gap-4 md:grid-cols-4">
+          {specs.map(([label, value]) => (
+            <motion.div key={label} whileHover={{ y: -8 }} className="rounded-[2rem] border border-white/10 bg-white/[0.06] p-6 backdrop-blur-xl">
+              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-white/40">{label}</p>
+              <p className="mt-5 text-2xl font-semibold leading-tight tracking-[-0.04em]">{value}</p>
+            </motion.div>
+          ))}
+        </div>
+      </motion.section>
 
-          <a
-            href="https://www.linkedin.com/in/kanisha-pathy-venkatapathy-balaji-93b3ab215/"
-            target="_blank"
-            rel="noreferrer"
-            className="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-zinc-200 transition hover:border-cyan-300/50 hover:bg-cyan-300/10 hover:text-white"
-          >
-            LinkedIn
-          </a>
-        </div>
-      </nav>
+      <motion.section
+        id="experience"
+        initial={{ opacity: 0, y: 80 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "-120px" }}
+        transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+        className="mx-auto max-w-5xl px-6 py-28"
+      >
+        <div className="mb-12 text-center">
+          <p className="mb-4 text-xs font-semibold uppercase tracking-[0.24em] text-orange-300/80">Experience</p>
+          <h2 className="text-5xl font-semibold tracking-[-0.06em] md:text-7xl">ERP engineering, end to end.</h2>
+        </div>
+        <div className="overflow-hidden rounded-[2.5rem] border border-white/10 bg-white/[0.06] backdrop-blur-xl">
+          {experience.map((item, index) => (
+            <motion.div
+              key={item.company}
+              whileHover={{ backgroundColor: "rgba(255,255,255,0.08)" }}
+              className={`grid gap-6 p-8 md:grid-cols-[0.25fr_0.35fr_0.4fr] ${index > 0 ? "border-t border-white/10" : ""}`}
+            >
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/40">{item.period}</p>
+              <div>
+                <h3 className="text-xl font-semibold tracking-[-0.04em]">{item.role}</h3>
+                <p className="mt-2 text-sm text-white/45">{item.company}</p>
+              </div>
+              <p className="text-sm leading-6 text-white/60">{item.text}</p>
+            </motion.div>
+          ))}
+        </div>
+      </motion.section>
 
-
-      <main id="home" className="mx-auto max-w-7xl px-6">
-        <motion.section
-          initial="hidden"
-          animate="visible"
-          variants={fadeUp}
-          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="relative flex min-h-[86vh] flex-col justify-center py-24"
-        >
-          <motion.div
-            initial={{ opacity: 0, scale: 0.96 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.7, delay: 0.1 }}
-            className="mb-8 inline-flex w-fit items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-sm text-zinc-300 shadow-2xl shadow-cyan-500/10 backdrop-blur-xl"
-          >
-            <span className="h-2 w-2 rounded-full bg-cyan-300 shadow-[0_0_18px_rgba(103,232,249,0.9)]" />
-            ERP Systems Administrator & Developer
-          </motion.div>
-          <h1 className="max-w-6xl text-6xl font-semibold tracking-[-0.06em] text-white md:text-8xl lg:text-9xl">
-            Building ERP systems, data platforms and analytics experiences.
-          </h1>
-
-          <p className="mt-8 max-w-3xl text-lg leading-8 text-zinc-400 md:text-xl">
-            I specialize in ERP development, Microsoft Dynamics 365 Business Central, Power BI,
-            Microsoft Fabric, SQL and manufacturing analytics. I turn complex operational data into
-            reporting systems that are accurate, scalable and useful for decision-making.
-          </p>
-
-
-          <div className="mt-10 flex flex-wrap gap-4">
-            <a
-              href="#projects"
-              className="rounded-full bg-white px-6 py-3 text-sm font-medium text-black transition hover:bg-cyan-200"
-            >
-              View projects
-            </a>
-            <a
-              href="#contact"
-              className="rounded-full border border-white/10 bg-white/5 px-6 py-3 text-sm font-medium text-white backdrop-blur-xl transition hover:border-white/30 hover:bg-white/10"
-            >
-              Contact me
-            </a>
-          </div>
-        </motion.section>
-
-
-        <motion.section
-          id="skills"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: '-120px' }}
-          variants={fadeUp}
-          transition={{ duration: 0.6 }}
-          className="py-24"
-        >
-          <div className="mb-10 flex items-end justify-between gap-6">
-            <div>
-              <p className="mb-3 text-sm uppercase tracking-[0.25em] text-cyan-300">Skills</p>
-              <h2 className="text-4xl font-semibold tracking-tight md:text-6xl">Focused technical stack.</h2>
-            </div>
-          </div>
-
-
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {skills.map((skill, index) => (
-              <motion.div
-                key={skill}
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.45, delay: index * 0.03 }}
-                whileHover={{ y: -6, scale: 1.02 }}
-                className="group relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.045] p-5 text-zinc-200 shadow-2xl shadow-black/30 backdrop-blur-2xl"
-              >
-                <div className="absolute inset-0 opacity-0 transition duration-500 group-hover:opacity-100">
-                  <div className="absolute -left-16 -top-16 h-36 w-36 rounded-full bg-cyan-300/20 blur-3xl" />
-                  <div className="absolute -bottom-20 right-0 h-36 w-36 rounded-full bg-violet-400/20 blur-3xl" />
-                </div>
-                <div className="relative flex items-center justify-between">
-                  <span>{skill}</span>
-                  <span className="text-zinc-600 transition group-hover:text-cyan-300">+</span>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </motion.section>
-        <motion.section
-          id="experience"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: '-120px' }}
-          variants={fadeUp}
-          transition={{ duration: 0.6 }}
-          className="py-24"
-        >
-          <p className="mb-3 text-sm uppercase tracking-[0.25em] text-cyan-300">Experience</p>
-          <h2 className="mb-14 text-4xl font-semibold tracking-tight md:text-6xl">Timeline.</h2>
-          <div className="relative mx-auto max-w-5xl">
-            <div className="absolute left-4 top-0 h-full w-px bg-gradient-to-b from-cyan-300 via-white/20 to-transparent md:left-1/2" />
-            <div className="space-y-10">
-              {experience.map((item, index) => (
-                <motion.div
-                  key={`${item.role}-${item.period}`}
-                  initial={{ opacity: 0, y: 24 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.55, delay: index * 0.08 }}
-                  className={`relative grid gap-6 md:grid-cols-2 ${index % 2 === 0 ? '' : 'md:text-right'}`}
-                >
-                  <div className={`${index % 2 === 0 ? 'md:col-start-1' : 'md:col-start-2'} pl-12 md:pl-0`}>
-                    <div className="group relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.045] p-7 shadow-2xl shadow-black/30 backdrop-blur-2xl transition hover:border-cyan-300/30">
-                      <div className="pointer-events-none absolute inset-0 opacity-0 transition duration-500 group-hover:opacity-100">
-                        <div className="absolute left-1/2 top-0 h-40 w-40 -translate-x-1/2 rounded-full bg-cyan-300/20 blur-3xl" />
-                      </div>
-                      <div className="relative">
-                        <p className="mb-2 text-sm text-cyan-300">{item.period}</p>
-                        <h3 className="text-2xl font-semibold">{item.role}</h3>
-                        <p className="mt-1 text-zinc-400">{item.company}</p>
-                        <p className="mt-4 leading-7 text-zinc-500">{item.description}</p>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="absolute left-[10px] top-8 h-4 w-4 rounded-full border border-cyan-300 bg-black shadow-[0_0_25px_rgba(103,232,249,0.8)] md:left-[calc(50%-8px)]" />
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </motion.section>
-        <motion.section
-          id="projects"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: '-120px' }}
-          variants={fadeUp}
-          transition={{ duration: 0.6 }}
-          className="py-24"
-        >
-          <p className="mb-3 text-sm uppercase tracking-[0.25em] text-cyan-300">Projects</p>
-          <h2 className="mb-14 text-4xl font-semibold tracking-tight md:text-6xl">Selected case studies.</h2>
-          <div className="grid gap-8">
-            {projects.map((project, index) => (
-              <motion.article
-                key={project.title}
-                initial={{ opacity: 0, y: 26 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: index * 0.08 }}
-                whileHover={{ y: -8 }}
-                className="group relative overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.045] p-5 shadow-2xl shadow-black/30 backdrop-blur-2xl md:p-8"
-              >
-                <div className="absolute inset-0 opacity-0 transition duration-700 group-hover:opacity-100">
-                  <div className="absolute left-1/4 top-0 h-72 w-72 rounded-full bg-cyan-300/20 blur-[90px]" />
-                  <div className="absolute bottom-0 right-1/4 h-72 w-72 rounded-full bg-violet-400/20 blur-[90px]" />
-                </div>
-                <div className="relative grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
-                  <div>
-                    <p className="mb-3 text-sm text-cyan-300">{project.subtitle}</p>
-                    <h3 className="text-3xl font-semibold tracking-tight md:text-5xl">{project.title}</h3>
-                    <p className="mt-5 leading-8 text-zinc-400">{project.description}</p>
-                  </div>
-                  <div className="overflow-hidden rounded-[1.5rem] border border-white/10 bg-black/60 p-4 shadow-2xl shadow-cyan-500/10">
-                    <div className="mb-4 flex items-center gap-2 border-b border-white/10 pb-4">
-                      <span className="h-3 w-3 rounded-full bg-red-400/80" />
-                      <span className="h-3 w-3 rounded-full bg-yellow-400/80" />
-                      <span className="h-3 w-3 rounded-full bg-green-400/80" />
-                      <span className="ml-3 text-xs text-zinc-500">project-preview.app</span>
-                    </div>
-                    <div className="grid gap-4 sm:grid-cols-3">
-                      {[project.metricOne, project.metricTwo, project.metricThree].map((metric) => (
-                        <div key={metric} className="rounded-2xl border border-white/10 bg-white/[0.05] p-4">
-                          <p className="text-xs text-zinc-500">Metric</p>
-                          <p className="mt-2 text-sm font-medium text-zinc-200">{metric}</p>
-                        </div>
-                      ))}
-                    </div>
-                    <div className="mt-4 rounded-2xl border border-white/10 bg-gradient-to-br from-cyan-300/15 via-white/[0.04] to-violet-400/15 p-5">
-                      <div className="mb-5 flex items-end gap-2">
-                        {[45, 70, 52, 88, 64, 92, 76, 96].map((height, barIndex) => (
-                          <div
-                            key={barIndex}
-                            className="w-full rounded-t-lg bg-cyan-300/70 shadow-[0_0_22px_rgba(103,232,249,0.25)]"
-                            style={{ height: `${height}px` }}
-                          />
-                        ))}
-                      </div>
-                      <div className="grid grid-cols-2 gap-3">
-                        <div className="h-24 rounded-xl bg-white/[0.06]" />
-                        <div className="h-24 rounded-xl bg-white/[0.06]" />
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </motion.article>
-            ))}
-          </div>
-        </motion.section>
-        <motion.section
-          id="contact"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          variants={fadeUp}
-          transition={{ duration: 0.6 }}
-          className="py-24"
-        >
-          <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.045] p-8 shadow-2xl shadow-black/30 backdrop-blur-2xl md:p-12">
-            <div className="absolute right-0 top-0 h-72 w-72 rounded-full bg-cyan-300/20 blur-[100px]" />
-            <div className="relative">
-              <p className="mb-3 text-sm uppercase tracking-[0.25em] text-cyan-300">Contact</p>
-              <h2 className="max-w-3xl text-4xl font-semibold tracking-tight md:text-6xl">
-                Let’s build clean ERP and analytics systems.
-              </h2>
-              <p className="mt-5 max-w-2xl leading-8 text-zinc-400">
-                Available for ERP systems, Power BI, Fabric, SQL and manufacturing analytics opportunities.
-              </p>
-              <div className="mt-8 flex flex-wrap gap-4">
-                <a
-                  href="https://www.linkedin.com/in/kanisha-pathy-venkatapathy-balaji-93b3ab215/"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="rounded-full bg-white px-6 py-3 text-sm font-medium text-black transition hover:bg-cyan-200"
-                >
-                  Connect on LinkedIn
-                </a>
-                <a
-                  href="mailto:your.email@example.com"
-                  className="rounded-full border border-white/10 bg-white/5 px-6 py-3 text-sm font-medium text-white transition hover:border-white/30 hover:bg-white/10"
-                >
-                  Email me
-                </a>
-              </div>
-            </div>
-          </div>
-        </motion.section>
-      </main>
-      <footer className="mx-auto max-w-7xl border-t border-white/10 px-6 py-8 text-sm text-zinc-500">        © 2026 Kanisha Balaji. Built with React, Tailwind CSS and Framer Motion.
-      </footer>
-    </div>
-  );
+      <footer id="contact" className="relative px-6 py-32 text-center">
+        <div className="absolute inset-x-0 bottom-0 h-[400px] bg-gradient-to-t from-orange-500/20 to-transparent" />
+        <div className="relative mx-auto max-w-4xl">
+          <motion.div animate={{ y: [-6, 6, -6] }} transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}>
+            <Layers3 className="mx-auto mb-8 h-12 w-12 text-orange-300" />
+          </motion.div>
+          <h2 className="text-5xl font-semibold leading-[0.95] tracking-[-0.06em] md:text-7xl">Build sharper ERP intelligence.</h2>
+          <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-white/60">
+            Available for Power BI, Fabric, SQL, Business Central and manufacturing analytics opportunities.
+          </p>
+          <div className="mt-10 flex flex-wrap justify-center gap-4">
+            <a
+              href="https://www.linkedin.com/in/kanisha-pathy-venkatapathy-balaji-93b3ab215/"
+              target="_blank"
+              rel="noreferrer"
+              className="rounded-full bg-white px-6 py-3 text-sm font-semibold text-black transition hover:bg-white/85"
+            >
+              LinkedIn
+            </a>
+            <a
+              href="mailto:your.email@example.com"
+              className="inline-flex items-center gap-2 rounded-full border border-white/15 px-6 py-3 text-sm font-semibold text-white/80 transition hover:border-white/40 hover:text-white"
+            >
+              <Mail className="h-4 w-4" /> Email
+            </a>
+          </div>
+        </div>
+      </footer>
+    </main>
+  );
 }
